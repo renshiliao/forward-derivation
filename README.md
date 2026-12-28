@@ -34,9 +34,17 @@
 - **信卡库实现**：[renshiliao/xinka](https://github.com/renshiliao/xinka) —— 本蓝图中知识卡标准的参考实现
 - **验证方法**：PAPER.md 第六章——五项指标（条件扰动偏移率/结论前置率/缺条件报缺率/边界识别准确率/跨域泛化得分）＋对照实验设计，欢迎复现打分
 
-## 状态
+## 状态与实情（先说清楚）
 
-蓝图级：**设计完备、工序可执行、验收可测**；接口细节与评测题库持续完善中。文中权重与阈值均为设计初值，可调。
+这是**蓝图，不是成品**——设计完备、工序可执行、验收可测，但接口细节与评测题库仍在完善。
+
+更要紧的一句：**作者很穷，没钱做这件事**。图纸画得出来，施工费出不起——路线的后两档（推演模型蒸馏、原生基座训练）是要烧真金白银算力的，目前无力启动。所以把图纸全份公开：
+
+- **一个人画图，一群人施工**——没有钱，就先有图纸和同路人；
+- 想共建的：议题、对撞、复现数据、代码，任何形式都欢迎；
+- 有条件启动后两档的（算力／数据／团队／资金）：欢迎联系——蓝图共享，成果共享，署名不昧。
+
+（文中权重与阈值均为设计初值，可调；鱼饵若干条故意留白，供同路人挑刺入伙。）
 
 ## 参与
 
@@ -56,5 +64,7 @@
 Current LLMs largely *memorize answers* and rationalize backward, which breeds condition-blind hallucinations. This project proposes an engineering alternative and opens it in full: train **derivation** (condition → evolution → conclusion; then downgrade conclusions back to variables and re-run) instead of answer-verification; externalize knowledge into a **structured card standard** (Xinka) with condition gates; correct model behavior with an external **splint scaffold** (lock the starting point / verify nodes / align the endpoint); scale retrieval with a **discipline-topology router**; run on a **10B model + int4 on consumer GPUs**.
 
 Read [PAPER.md](PAPER.md) for the full text (includes 18 ready-to-use method cards) and [SISTER-PAPER.md](SISTER-PAPER.md) for the companion essay. Reference implementation of the card library: [renshiliao/xinka](https://github.com/renshiliao/xinka).
+
+**This is a blueprint, not a product — and the author is broke.** The drawings are finished; the construction budget is not: the later stages (derivation-model distillation, native pretraining) need real compute money. Hence the full public release: one person draws, a crowd builds. Co-builders, co-signers, and co-funders all welcome.
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Issues and collisions welcome — *collisions are for getting the facts right.*
