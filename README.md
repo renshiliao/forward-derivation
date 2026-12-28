@@ -44,6 +44,8 @@
 - 想共建的：议题、对撞、复现数据、代码，任何形式都欢迎；
 - 有条件启动后两档的（算力／数据／团队／资金）：欢迎联系——蓝图共享，成果共享，署名不昧。
 
+**联系**：网站 [xinka.ai](https://xinka.ai) ｜ 邮箱 **hi@xinka.ai**（来信会看，重要件必回）
+
 （文中权重与阈值均为设计初值，可调；鱼饵若干条故意留白，供同路人挑刺入伙。）
 
 ## 参与
@@ -66,5 +68,7 @@ Current LLMs largely *memorize answers* and rationalize backward, which breeds c
 Read [PAPER.md](PAPER.md) for the full text (includes 18 ready-to-use method cards) and [SISTER-PAPER.md](SISTER-PAPER.md) for the companion essay. Reference implementation of the card library: [renshiliao/xinka](https://github.com/renshiliao/xinka).
 
 **This is a blueprint, not a product — and the author is broke.** The drawings are finished; the construction budget is not: the later stages (derivation-model distillation, native pretraining) need real compute money. Hence the full public release: one person draws, a crowd builds. Co-builders, co-signers, and co-funders all welcome.
+
+Contact: [xinka.ai](https://xinka.ai) ｜ **hi@xinka.ai**
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Issues and collisions welcome — *collisions are for getting the facts right.*
