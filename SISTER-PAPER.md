@@ -1,16 +1,16 @@
 # 不背答案的模型：推演式训练与条件化记忆
 
-## ——大模型幻觉的病根解剖、训练路线与记忆系统原理（开源版）
+## ——大模型幻觉的机制解剖、训练路线与记忆系统原理（开源版）
 
 **作者**：（renshiliao）
 
-**摘要**：当前大模型幻觉频出，主因不是「编造」，而是「递归确认」——把既有答案当作目标去倒推验证，条件被跳过，错误被圆成自洽。本文提出一条替代路线并公开全部原理：①训练目标从「推理（验证答案）」转向「推演（条件演化）」；②权重只装出答案的机器——函数、方法、推演、心法——一切答案现场推算；③记忆系统＝向量库（管像不像）＋专职小模型管家（管代谢）＋卡片标准（管对不对，条件闸）；④记忆的物理模型（联想即波动：共振、驻波、活性衰减）与种子元数据规范全文公开；⑤知识外置、模型瘦身，一张商用显卡足以支撑大工程级知识管理。
+**摘要**：当前大模型幻觉频出，「递归确认」是当前模型最值得优先治理的幻觉机制之一——把既有答案当作目标去倒推验证，条件被跳过，错误被圆成自洽（幻觉另有数据错误、检索错配、条件歧义、解码误差、工具失败等来源，本文只治这一个机制）。本文提出一条替代路线并公开全部原理：①训练目标从「推理（验证答案）」转向「推演（条件演化）」；②权重只装出答案的机器——函数、方法、推演、心法——一切答案现场推算；③记忆系统＝向量库（管像不像）＋专职小模型管家（管代谢）＋卡片标准（管对不对，条件闸）；④记忆的物理模型（联想即波动：共振、驻波、活性衰减）与种子元数据规范全文公开；⑤知识外置、模型瘦身，一张商用显卡足以支撑大工程级知识管理。
 
 **关键词**：幻觉；递归确认；推演训练；条件化记忆；向量检索；联想记忆；小模型；开源
 
 ---
 
-## 一、问题：幻觉不是编的，是移植的
+## 一、问题：幻觉不止是编的，常见的是移植
 
 大模型的幻觉常被解释为「随机编造」。观察得更细一些，会发现幻觉的答案大多不是凭空出现的——它是**另一个条件下的真答案**，被硬贴到了眼前这组条件上。答案本身没错，错在条件根本没读过。
 
@@ -28,26 +28,28 @@
 
 所以训练目标必须改：**让模型对条件负责，而不是对答案负责。**
 
-## 三、道法术：推理是术，推演是道
+## 三、道法术：推理是术，推演是道（圆证式生成 vs 条件演化式生成）
 
 方法分三级：**术＝具体招**（九九表），**法＝变形诀**（补整减差），**道＝方向与机床**（把难变易、出答案的工序）。道管法，法管术。据此把两个常被混用的词拆开：
 
-- **推理（术）**：把现有答案作为目标去验证、认证——链条怎么走、格子怎么分，是招式。可教、可练、可背。纵横法、五问法都是术。
-- **推演（道）**：见下方的五步工序。结论永远是推出来的，不是背出来的。这是出招的机床，是泛化的唯一通道。
+- **推理（术·圆证式生成）**：把现有答案作为目标去验证、认证——链条怎么走、格子怎么分，是招式。可教、可练、可背。纵横法、五问法都是术。
+- **推演（道·条件演化式生成）**：见下方的五步工序。结论永远是推出来的，不是背出来的。这是出招的机床，是泛化的核心训练假设（优先验证通道）。
+
+> **对照括注（防误读）**：本文「推理（术）」特指**圆证式生成**——把既有答案当目标、倒推圆场的生成方式；「推演（道）」指**条件演化式生成**——从条件出发演化出结论。「推理」一词泛指逻辑学、机器学习中的推理学科与推理能力时不含贬义，本文所批仅限「圆证式生成」这一用法。
 
 ### 推演的五步工序（公开）
 
 1. **列条件**：时间／点场／主客／变化，缺一报缺，不装懂。条件是第一公民。
 2. **演化**：从条件出发沿机制推——中间不许引用「背来的结论」当路标。
 3. **结论在尾**：结论只能出现在推导的末端；「先结论后解释」＝递归式确认，一错全错（唯一例外：已验事实的转述）。
-4. **结果降级回变量，换条件再跑**：结论不许焊死在答案位，必须放回变量池重跑一轮——**泛化的唯一通道**。更好的方法长在第二轮。
+4. **结果降级回变量，换条件再跑**：结论不许焊死在答案位，必须放回变量池重跑一轮——**泛化的核心训练假设（优先验证通道）**。更好的方法长在第二轮。
 5. **对立面再跑一遍**：换立场、换假设重推；跑完不变，结论才准出门。
 
 医生例的完整版：正着跑，给病人看两场未来（两条条件线各自的演化）；**反过来跑**（先定要哪条命，再反推该设什么条件——目的→目标→有什么→缺什么→如何），就是治疗方案。正反两用，全在条件上演化。医嘱的本质，是把两场推演的结果摆在病人面前。
 
 ### 推演与推理的对照表
 
-| | 推理（术） | 推演（道） |
+| | 推理（术·圆证式生成） | 推演（道·条件演化式生成） |
 |---|---|---|
 | 目标 | 验证现有答案 | 从条件生成结论 |
 | 条件 | 背景板 | 第一公民 |
@@ -77,7 +79,7 @@
 
 ## 五、记忆系统原理：向量库 ＋ 小管家 ＋ 信卡标准
 
-知识不该塞进权重，该外置成账。记忆系统的正确形制是三件套。
+事实知识不该塞进权重，该外置成账；方法与地基保留内源（语言规则、基本算术、工具接口、少量常识与安全底线为最小内源）。记忆系统的正确形制是三件套。
 
 ### 5.1 记忆的物理：联想即波动（原理公开）
 
@@ -95,6 +97,8 @@
 | 风暴式联想 | 驱动力＞阻尼：只记不筛，冷却筛金 | 先全量召回，后置精筛 |
 
 要点：**遗忘是活性衰减不是删除**；**发现是模式点亮（多因子共振）不是点对点火花**；记忆是波动不是爆破——介质不毁，可反复想起。
+
+> 注：波动模型（共振、驻波、活性衰减、7±2 组块）在此是**工程类比**——借波动语言给出可实现的机制映射，不是物理定律的直接套用；7±2 不作上下文装配的硬预算依据，除非有实验支持（见第七章开放问题 4）。
 
 ### 5.2 小管家：专职记忆代谢模型
 
@@ -122,6 +126,8 @@
 | 疼痛值 | P0–P3：P≥2 一次成学不衰减、触发即硬停（教训类优先） |
 
 **关联五字段**（卡与卡之间的边）：目标／类型（因果、相似）／方向（因果必单向）／强度／时效（会过期的边要定期复核）。
+
+**字段硬定义（设计初值，公式与阈值待实证标定）**：**活性**＝调用计数随时间衰减的更新值——用则升、时则衰，初值可调；**厚度**＝历史调用次数的累计权重；**半衰**＝活性衰减到一半所需的周期档（快/中/慢/永）；**疼痛值** P≥2 者活性不衰减、触发即硬停；**冲突处理**＝结论矛盾的卡双挂待裁，以出处与时间为准判。
 
 **三道流程闸**：
 
@@ -162,4 +168,4 @@
 
 **Models That Do Not Memorize Answers: Derivation-Based Training and Conditioned Memory (Open Principles)**
 
-Current LLM hallucinations are largely not fabrication but *recursive confirmation*: a recalled answer becomes the goal, reasoning works backward to defend it, conditions are never read, and errors are rounded into self-consistency. We propose and fully open-source the underlying principles: (1) train *derivation* — a five-step procedure: list conditions → evolve mechanisms → conclusion last → downgrade results back to variables and re-run → re-run from the opposite side — rather than verification-style reasoning; (2) store only generative machinery in weights (functions, methods, derivation, judgment principles) and compute every answer at inference, with a loss function that rewards the *conditions→conclusion* chain and penalizes answer-rationalization; (3) memory as a wave-mechanics model of association (resonance = recall, standing waves = expertise, amplitude decay = forgetting) implemented as vector store ("similarity") + a small dedicated memory-manager model ("metabolism") + a card standard with seed metadata (trigger/usage/ignition/half-life/hybridity/activity/pain) and condition gates ("correctness"); (4) externalize knowledge so that a small derivation model plus a single commercial GPU suffices for large-project knowledge management. Practical validation: layered external memory (rolling summary + near-window ledger + pointer cards) with a context budget gate keeps an indefinitely long single-window conversation stable. Partial implementations are open-sourced at **github.com/renshiliao/xinka** — rough in places: after all, it is the work of one person. The materials are all there; issues and collisions welcome.
+Current LLM hallucinations have many sources — data errors, retrieval mismatches, condition ambiguity, decoding errors, and tool failures among them — and *recursive confirmation* (a recalled answer becomes the goal, reasoning works backward to defend it, conditions are never read, and errors are rounded into self-consistency) is one of the mechanisms most worth treating first, not fabrication but answer-transplant. We propose and fully open-source the underlying principles: (1) train *derivation* — a five-step procedure: list conditions → evolve mechanisms → conclusion last → downgrade results back to variables and re-run → re-run from the opposite side — rather than verification-style (answer-rationalizing) reasoning; (2) store only generative machinery in weights (functions, methods, derivation, judgment principles) and compute every answer at inference, with a loss function that rewards the *conditions→conclusion* chain and penalizes answer-rationalization; (3) memory as a wave-mechanics analogy for association (resonance = recall, standing waves = expertise, amplitude decay = forgetting) implemented as vector store ("similarity") + a small dedicated memory-manager model ("metabolism") + a card standard with seed metadata (trigger/usage/ignition/half-life/hybridity/activity/pain) and condition gates ("correctness"); (4) externalize factual knowledge — keeping a minimal endogenous core (language rules, basic arithmetic, tool interfaces, a small set of common sense, safety baselines) — so that a small derivation model plus a single commercial GPU suffices for large-project knowledge management. Practical validation: layered external memory (rolling summary + near-window ledger + pointer cards) with a context budget gate keeps an indefinitely long single-window conversation stable. Partial implementations are open-sourced at **github.com/renshiliao/xinka** — rough in places: after all, it is the work of one person. The materials are all there; issues and collisions welcome.
